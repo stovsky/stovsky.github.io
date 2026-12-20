@@ -1,0 +1,243 @@
+/* Shikaku. Builds on the site's tokens in /styles.css. */
+
+:root {
+  --brick: #a8432c;
+  --brick-wash: #f6ddd5;
+  --tint-0: var(--chambray-wash);
+  --tint-1: var(--meadow-wash);
+  --tint-2: #fbeebd;
+  --tint-3: #e1e7ed;
+  --tint-4: #f1e3cd;
+}
+
+.sk-page { padding-block: clamp(32px, 5vw, 56px) var(--section-space); }
+
+/* Board on the left from the top of the page; title, rules and settings beside it. */
+.sk {
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  grid-template-areas:
+    "board intro"
+    "board controls"
+    "board side";
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(32px, 5vw, 64px);
+  row-gap: 36px;
+  align-items: start;
+}
+.sk-intro { grid-area: intro; }
+.sk-board { grid-area: board; container-type: inline-size; }
+.sk-side { grid-area: side; }
+.sk-controls { grid-area: controls; display: grid; gap: 12px; }
+
+.sk-intro h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+.sk-intro .lede { margin-top: 16px; font-size: clamp(1.125rem, 1.6vw, 1.25rem); }
+
+/* ---------- Board ---------- */
+
+.sk-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.sk-title { font-weight: 600; }
+.sk-back {
+  font: inherit;
+  font-weight: 600;
+  padding: 0;
+  margin-left: 6px;
+  color: var(--chambray);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.sk-back:hover { color: var(--ink); }
+.sk-timer { font-weight: 700; }
+
+.sk-grid {
+  --cell: calc((100cqi - 5px) / var(--cols));
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-auto-rows: var(--cell);
+  width: max-content;
+  margin: 2.5px;
+  background: var(--paper);
+  box-shadow: 0 0 0 2.5px var(--ink);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
+}
+.sk-grid:focus-visible { outline: 3px solid var(--chambray); outline-offset: 6px; }
+/* A finished board can't be edited, so swipes on it scroll the page again. */
+.sk-grid.is-solved { cursor: default; touch-action: auto; }
+
+.sk-cell {
+  box-shadow: inset -1px -1px 0 var(--line);
+  pointer-events: none;
+}
+.sk-grid:focus-visible .sk-cell.is-cursor {
+  z-index: 4;
+  box-shadow: inset 0 0 0 3px var(--chambray);
+}
+
+.sk-layer { display: contents; }
+
+.sk-rect {
+  z-index: 1;
+  margin: 3px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.sk-rect.is-good { border: 2px solid var(--ink); }
+.sk-rect.tint-0 { background: var(--tint-0); }
+.sk-rect.tint-1 { background: var(--tint-1); }
+.sk-rect.tint-2 { background: var(--tint-2); }
+.sk-rect.tint-3 { background: var(--tint-3); }
+.sk-rect.tint-4 { background: var(--tint-4); }
+.sk-rect.is-wrong {
+  border: 2px dashed var(--brick);
+  background: rgb(246 221 213 / 0.6);
+}
+.sk-rect.is-pop { animation: pop 520ms var(--ease-out) both; }
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.sk-num {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  font-size: max(13px, calc(var(--cell) * 0.44));
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.sk-draft {
+  position: relative;
+  z-index: 3;
+  margin: 2px;
+  border: 2.5px solid var(--chambray);
+  border-radius: 4px;
+  background: rgb(44 92 147 / 0.12);
+  pointer-events: none;
+}
+.sk-draft::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: -3px;
+  padding: 2px 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 4px;
+}
+.sk-draft.label-below::after { bottom: auto; top: calc(100% + 6px); }
+
+.sk-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+.sk-done-text { font-weight: 700; color: var(--meadow); }
+.sk-done[hidden] { display: none; }
+
+.sk-status {
+  min-height: 3.2em;
+  margin-top: 14px;
+  font-size: 1rem;
+  color: var(--slate);
+}
+
+/* ---------- Side panel ---------- */
+
+.sk-side {
+  display: grid;
+  gap: 28px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.sk-how h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+.sk-how ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.2em;
+}
+.sk-keys { margin-top: 12px; font-size: 0.9375rem; }
+
+.sk-sizes { display: flex; gap: 8px; }
+.sk-sizes button {
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 6px 14px;
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.sk-sizes button span { font-weight: 400; color: var(--slate); margin-left: 4px; }
+.sk-sizes button:hover { border-color: var(--ink); background: var(--paper); }
+.sk-sizes button[aria-checked="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.sk-sizes button[aria-checked="true"] span { color: rgb(255 255 255 / 0.7); }
+
+.sk-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.sk-buttons .btn-quiet:disabled,
+.sk-done .btn-quiet:disabled { opacity: 0.45; cursor: default; }
+.sk-buttons .btn-quiet:disabled:hover { border-color: var(--line); background: transparent; }
+
+@media (max-width: 960px) {
+  .sk {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "controls" "board" "side";
+    grid-template-rows: auto;
+    row-gap: 28px;
+  }
+  .sk-board { max-width: 600px; }
+}
+
+/* On phones the board keeps the page margin on each side: a strip you can
+   swipe to scroll past it, since swipes on the board draw rectangles. */
+@media (max-width: 600px) {
+  .sk-bar { font-size: 1rem; }
+  /* Below the board nothing needs to hold still, so the status line only
+     takes room when it has something to say. */
+  .sk-status { min-height: 0; }
+  .sk-status:empty { margin-top: 0; }
+  .sk-sizes button { flex: 1; padding-inline: 8px; }
+  .sk-sizes button span { display: none; }
+  .sk-buttons { flex-wrap: nowrap; }
+  .sk-buttons .btn-quiet { flex: 1; padding-inline: 8px; }
+  .sk-buttons .btn-quiet[data-action="random"] { flex: 1.6; }
+}
+
+@media (max-width: 360px) {
+  .sk-bar { font-size: 0.9375rem; gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-rect.is-pop { animation: none; }
+}

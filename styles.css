@@ -540,9 +540,9 @@ h1 {
   html { scroll-padding-top: 24px; }
   .site-header { position: static; }
   .header-inner { flex-direction: column; align-items: flex-start; gap: 12px; min-height: 0; padding-block: 20px 8px; }
-  .site-header nav { margin-left: -10px; }
-  .site-header nav a { padding: 7px 10px; }
-  .site-header nav a.nav-cta { margin-left: 4px; }
+  .site-header nav { margin-left: -9px; gap: 2px; }
+  .site-header nav a { padding: 7px 9px; }
+  .site-header nav a.nav-cta { margin-left: 2px; }
   .xw-clues { grid-template-columns: 1fr; }
   .xw-current {
     font-size: 1rem;
@@ -559,9 +559,18 @@ h1 {
   .cell { outline-width: 1.5px; outline-offset: -0.75px; }
 }
 
+/* Five links on one row down to small phones. */
+@media (max-width: 400px) {
+  .site-header nav { font-size: 0.9375rem; margin-left: -7px; }
+  .site-header nav a { padding: 7px 7px; }
+}
 @media (max-width: 360px) {
-  .site-header nav { font-size: 0.9375rem; margin-left: -8px; }
-  .site-header nav a { padding: 7px 8px; }
+  .site-header nav { font-size: 0.875rem; margin-left: -6px; gap: 0; }
+  .site-header nav a { padding: 7px 6px; }
+}
+@media (max-width: 340px) {
+  .site-header nav { margin-left: -5px; }
+  .site-header nav a { padding: 7px 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

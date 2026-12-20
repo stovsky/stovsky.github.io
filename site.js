@@ -3,7 +3,10 @@
 
   // The old version of this site installed a service worker. Remove any that remain.
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((reg) => reg.unregister()));
+    navigator.serviceWorker.getRegistrations().then((regs) =>
+      // Only the old site's worker, which covered the whole site; the game keeps its own.
+      regs.filter((reg) => reg.scope === location.origin + "/").forEach((reg) => reg.unregister())
+    );
   }
 
   const header = document.querySelector(".site-header");

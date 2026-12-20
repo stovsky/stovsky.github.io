@@ -10,7 +10,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      await Promise.all(keys.map((key) => caches.delete(key)));
+      await Promise.all(keys.filter((key) => !key.startsWith("shikaku-")).map((key) => caches.delete(key)));
       // Take over open tabs and reload them from the network, then remove this worker.
       await self.clients.claim();
       const windows = await self.clients.matchAll({ type: "window" });

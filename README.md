@@ -4,6 +4,7 @@ Personal site of Tyler Stovsky. Plain HTML, CSS and JavaScript with no build ste
 
 - GitHub Pages publishes the top of the `code` branch as-is (`.nojekyll` turns off Jekyll; `CNAME` holds the custom domain, so keep it).
 - `index.html` is the page, `crossword.js` runs the hero puzzle, `site.js` highlights the current section in the nav, `404.html` handles missing pages.
+- `games/shikaku/` is the daily Shikaku puzzle. Its `sw.js` saves the game for offline play and serves it from that copy first, so **bump `VERSION` in `games/shikaku/sw.js` whenever any game file changes**, or returning players keep the old version.
 
 Preview locally:
 

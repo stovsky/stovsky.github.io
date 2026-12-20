@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shikaku | Tyler Stovsky</title>
+  <meta name="description" content="A new shikaku puzzle every day: split the grid into rectangles so each one holds exactly one number, equal to its area.">
+  <link rel="canonical" href="https://stovsky.com/games/shikaku/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tyler Stovsky">
+  <meta property="og:url" content="https://stovsky.com/games/shikaku/">
+  <meta property="og:title" content="Shikaku">
+  <meta property="og:description" content="A new puzzle every day. Split the grid into rectangles so each one holds exactly one number, equal to its area.">
+  <meta property="og:image" content="https://stovsky.com/assets/og-shikaku.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A partly solved shikaku puzzle beside the words “Shikaku: a new puzzle every day.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shikaku">
+  <meta name="twitter:description" content="A new puzzle every day. Split the grid into rectangles.">
+  <meta name="twitter:image" content="https://stovsky.com/assets/og-shikaku.jpg">
+
+  <meta name="theme-color" content="#EEF3F6">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="shikaku.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/">
+        <span class="mark" aria-hidden="true"><span class="mark-num">1</span>T</span>
+        <span>Tyler Stovsky</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="/#work">Work</a>
+        <a href="/#safehouse">Projects</a>
+        <a href="/#about">About</a>
+        <a href="/games/shikaku/" aria-current="page">Games</a>
+        <a class="nav-cta" href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap sk-page">
+    <div class="sk" data-shikaku>
+      <div class="sk-intro">
+        <h1>Shikaku</h1>
+        <p class="lede">Split the grid into rectangles. Each rectangle holds exactly one number, and that number is its area.</p>
+      </div>
+
+      <div class="sk-controls">
+        <div class="sk-sizes" role="radiogroup" aria-label="Puzzle size">
+          <button type="button" role="radio" data-size="small">Small <span>7 × 7</span></button>
+          <button type="button" role="radio" data-size="medium">Medium <span>10 × 10</span></button>
+          <button type="button" role="radio" data-size="large">Large <span>13 × 13</span></button>
+        </div>
+        <div class="sk-buttons">
+          <button type="button" class="btn-quiet" data-action="undo">Undo</button>
+          <button type="button" class="btn-quiet" data-action="clear">Clear</button>
+          <button type="button" class="btn-quiet" data-action="random">Random puzzle</button>
+        </div>
+      </div>
+
+      <div class="sk-board">
+        <div class="sk-bar">
+          <p class="sk-title"><span class="sk-title-text"></span> <button type="button" class="sk-back" data-action="today" hidden>Back to today</button></p>
+          <p class="sk-timer" aria-label="Time">0:00</p>
+        </div>
+        <div class="sk-grid" tabindex="0" role="application" aria-label="Puzzle grid" aria-describedby="sk-keys"></div>
+        <div class="sk-done" hidden>
+          <p class="sk-done-text"></p>
+          <button type="button" class="btn-quiet" data-action="share">Copy result</button>
+        </div>
+        <p class="sk-status" aria-live="polite"></p>
+      </div>
+
+      <aside class="sk-side">
+        <section class="sk-how" aria-labelledby="how-title">
+          <h2 id="how-title">How to play</h2>
+          <ul>
+            <li>Drag across the squares to draw a rectangle. If its size doesn’t match its number, it gets a red outline.</li>
+            <li>Drawing over a rectangle replaces it. Tap a rectangle to remove it.</li>
+            <li>There’s a new puzzle every day in each size, and the same one for everyone.</li>
+          </ul>
+          <p id="sk-keys" class="muted sk-keys">With a keyboard: arrow keys move, Enter starts and places a rectangle, Escape cancels, Delete removes one.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p class="muted">© 2026 Tyler Stovsky</p>
+  </footer>
+
+  <script type="module" src="shikaku.js"></script>
+</body>
+</html>
