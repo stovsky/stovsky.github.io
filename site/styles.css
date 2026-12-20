@@ -1,0 +1,571 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk-italic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Palette pulled from the portrait: sky haze, shirt chambray, meadow, sun. */
+  --haze: #eef3f6;
+  --paper: #ffffff;
+  --ink: #16202b;
+  --slate: #51606f;
+  --chambray: #2c5c93;
+  --chambray-wash: #cfe0f2;
+  --meadow: #4e7a3a;
+  --meadow-wash: #e4eddb;
+  --sun: #f7dc7a;
+  --line: rgb(22 32 43 / 0.14);
+
+  --font: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --gutter: clamp(20px, 5vw, 48px);
+  --section-space: clamp(80px, 11vw, 144px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 100px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--haze);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--chambray-wash); color: var(--ink); }
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+
+a {
+  color: var(--chambray);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--chambray);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.muted { color: var(--slate); }
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 6px;
+  z-index: 10;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--haze);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 76px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.wordmark:hover { color: var(--ink); }
+
+/* A single crossword square: the first square of the puzzle. */
+.mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding-top: 4px;
+  background: var(--paper);
+  outline: 2px solid var(--ink);
+  outline-offset: -1px;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1;
+  transition: background-color 160ms var(--ease-out);
+}
+.mark-num {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  font-size: 8px;
+  font-weight: 600;
+}
+.wordmark:hover .mark { background: var(--sun); }
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 1rem;
+}
+.site-header nav a {
+  padding: 7px 12px;
+  border-radius: 6px;
+  color: var(--slate);
+  text-decoration: none;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.site-header nav a:hover { color: var(--ink); background: rgb(207 224 242 / 0.55); }
+.site-header nav a[aria-current] { color: var(--ink); background: var(--chambray-wash); }
+.site-header nav a.nav-cta {
+  margin-left: 8px;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--ink);
+}
+.site-header nav a.nav-cta:hover,
+.site-header nav a.nav-cta[aria-current] { color: var(--paper); background: var(--chambray); }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding-top: clamp(24px, 5vw, 56px);
+}
+.hero-intro { max-width: 40rem; }
+
+h1 {
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.lede {
+  margin-top: 24px;
+  font-size: clamp(1.1875rem, 2vw, 1.375rem);
+  line-height: 1.5;
+  max-width: 36ch;
+}
+.hint {
+  margin-top: 16px;
+  color: var(--slate);
+  font-size: 1rem;
+}
+
+/* ---------- Crossword ---------- */
+
+.xw {
+  margin-top: clamp(32px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 700px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.xw-board { container-type: inline-size; }
+
+.xw-current {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  min-height: 3.2em;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  background: var(--chambray-wash);
+  border-radius: 6px;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.xw-current-num {
+  flex: none;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.xw-grid {
+  --cell: calc(100cqi / 13);
+  display: grid;
+  grid-template-columns: repeat(13, var(--cell));
+  grid-auto-rows: var(--cell);
+}
+
+.cell {
+  position: relative;
+  background: var(--paper);
+  outline: 2px solid var(--ink);
+  outline-offset: -1px;
+  transition: background-color 160ms var(--ease-out);
+}
+.cell.blank { background: transparent; outline: none; }
+
+.cell .num {
+  position: absolute;
+  top: 3%;
+  left: 7%;
+  font-size: max(7px, calc(var(--cell) * 0.24));
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  padding-top: 12%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  /* 16px floor stops iOS Safari from zooming in when a square is tapped. */
+  font-size: max(16px, calc(var(--cell) * 0.56));
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  caret-color: transparent;
+  cursor: pointer;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.cell input:focus { outline: none; }
+
+.cell.given input { font-weight: 800; }
+.cell.in-word { background: var(--chambray-wash); }
+.cell.active { background: var(--sun); }
+.cell.solved:not(.given) input { color: var(--meadow); }
+.cell.revealed:not(.given) input { color: var(--chambray); }
+
+.cell.typing input { animation: type-in 420ms var(--ease-out) both; }
+@keyframes type-in {
+  from { opacity: 0; transform: translateY(18%); }
+  to { opacity: 1; transform: none; }
+}
+.cell.flash { animation: flash 1300ms var(--ease-out); }
+@keyframes flash {
+  0% { background: var(--meadow-wash); }
+  100% { background: var(--paper); }
+}
+
+.xw-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+.xw-progress {
+  font-size: 1rem;
+  color: var(--slate);
+}
+.xw-progress.done { color: var(--meadow); font-weight: 700; }
+.xw-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.btn-quiet {
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  min-height: 40px;
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.btn-quiet:hover { border-color: var(--ink); background: var(--paper); }
+
+.xw-clues {
+  display: grid;
+  gap: 32px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.xw-clues-title {
+  font-size: 1rem;
+  font-weight: 800;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 2px solid var(--ink);
+}
+.xw-list { list-style: none; padding: 0; }
+.xw-list button {
+  display: grid;
+  grid-template-columns: 2.25em 1fr;
+  gap: 4px;
+  width: 100%;
+  padding: 7px 10px 7px 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.xw-list button:hover .clue-text { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; }
+.xw-list .clue-num {
+  font-weight: 800;
+  text-align: right;
+  padding-right: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.xw-list .clue-len { color: var(--slate); white-space: nowrap; }
+.xw-list li.current button { background: var(--chambray-wash); }
+.xw-list li.solved .clue-text,
+.xw-list li.solved .clue-len { color: var(--slate); }
+.xw-list li.solved .clue-num { color: var(--meadow); }
+
+/* ---------- Sections ---------- */
+
+.section { padding-block: var(--section-space) 0; }
+
+.section-title {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.subhead {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin-top: clamp(64px, 8vw, 96px);
+  margin-bottom: 8px;
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+.timeline li {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 4px clamp(24px, 5vw, 72px);
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.tl-years {
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.2em;
+}
+.tl-role {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-bottom: 4px;
+}
+.tl-at { font-weight: 400; color: var(--slate); }
+.timeline li p:not(.tl-years) { max-width: 60ch; }
+
+/* ---------- Safehouse ---------- */
+
+/* Bullets are small crossword squares. */
+.points { list-style: none; padding: 0; display: grid; gap: 14px; max-width: 65ch; margin-bottom: 24px; }
+.points li { position: relative; padding-left: 28px; }
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.project-summary {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  max-width: 32ch;
+  margin-bottom: 24px;
+}
+.project .muted { font-size: 1rem; }
+
+/* On wide screens the screenshot stays in view while the text beside it scrolls. */
+@media (min-width: 961px) {
+  .project-shot { position: sticky; top: 108px; }
+}
+.project-shot img {
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.earlier {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 32px 40px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+.earlier a { display: inline-block; padding-block: 4px; font-weight: 700; font-size: 1.125rem; }
+.earlier p { margin-top: 6px; font-size: 1rem; }
+.earlier .muted { font-size: 0.9375rem; }
+
+/* ---------- About ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, 36rem);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+.about-photo {
+  border-radius: 8px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  width: 100%;
+}
+.about-text p + p { margin-top: 1em; }
+.about-text p { max-width: 60ch; }
+
+/* ---------- Contact ---------- */
+
+.contact { padding-bottom: clamp(64px, 8vw, 96px); }
+.contact > p:first-of-type { max-width: 44ch; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.4; }
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 32px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 160ms var(--ease-out);
+}
+.btn:hover { background: var(--chambray); color: var(--paper); }
+
+.site-footer {
+  padding-block: 32px 48px;
+  font-size: 0.9375rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .xw { grid-template-columns: minmax(0, 1fr); }
+  .xw-clues { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .project { grid-template-columns: minmax(0, 1fr); }
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .about-photo { max-width: 26rem; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 1.0625rem; }
+  .timeline li { grid-template-columns: minmax(0, 1fr); }
+  html { scroll-padding-top: 24px; }
+  .site-header { position: static; }
+  .header-inner { flex-direction: column; align-items: flex-start; gap: 12px; min-height: 0; padding-block: 20px 8px; }
+  .site-header nav { margin-left: -10px; }
+  .site-header nav a { padding: 7px 10px; }
+  .site-header nav a.nav-cta { margin-left: 4px; }
+  .xw-clues { grid-template-columns: 1fr; }
+  .xw-current {
+    font-size: 1rem;
+    padding: 10px 12px;
+    /* Keep the clue in view while the on-screen keyboard is open. */
+    position: sticky;
+    top: 8px;
+    z-index: 1;
+    box-shadow: 0 6px 16px -8px rgb(22 32 43 / 0.25);
+  }
+  /* Let the grid run nearly edge to edge so the squares are easier to tap. */
+  .xw-board { margin-inline: calc(8px - var(--gutter)); }
+  .xw-controls { padding-inline: calc(var(--gutter) - 8px); }
+  .cell { outline-width: 1.5px; outline-offset: -0.75px; }
+}
+
+@media (max-width: 360px) {
+  .site-header nav { font-size: 0.9375rem; margin-left: -8px; }
+  .site-header nav a { padding: 7px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell.typing input,
+  .cell.flash { animation: none; }
+  .cell, .btn, .btn-quiet, .site-header, .site-header nav a, .mark { transition: none; }
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tyler Stovsky, software engineer in New York</title>
+  <meta name="description" content="Tyler Stovsky is a software engineer in New York building the AI agent platform at ExodusPoint. Previously Wells Fargo, UCLA computer science.">
+  <meta property="og:title" content="Tyler Stovsky">
+  <meta property="og:description" content="Software engineer in New York building AI agent infrastructure.">
+  <meta property="og:image" content="https://stovsky.com/assets/tyler.jpg">
+  <meta name="theme-color" content="#EEF3F6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top">
+        <span class="mark" aria-hidden="true"><span class="mark-num">1</span>T</span>
+        <span>Tyler Stovsky</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#safehouse">Projects</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hello">
+      <div class="hero-intro">
+        <h1 id="hello">Hi, I’m Tyler.</h1>
+        <p class="lede">I’m a software engineer in New York. I build the AI agent platform at ExodusPoint, and before that I built data pipelines at Wells Fargo.</p>
+        <p class="hint">The puzzle below is about me, mostly. Fill it in, or keep scrolling.</p>
+      </div>
+
+      <div class="xw" data-crossword>
+        <div class="xw-board">
+          <p class="xw-current" aria-live="polite"><span class="xw-current-num"></span><span class="xw-current-text">Choose a square to start.</span></p>
+          <div class="xw-grid" role="group" aria-label="Crossword about Tyler, 13 columns by 8 rows"></div>
+          <div class="xw-controls">
+            <p class="xw-progress" aria-live="polite"></p>
+            <div class="xw-buttons">
+              <button type="button" class="btn-quiet" data-action="reveal-word">Reveal word</button>
+              <button type="button" class="btn-quiet" data-action="reveal-all">Reveal all</button>
+              <button type="button" class="btn-quiet" data-action="clear">Clear</button>
+            </div>
+          </div>
+          <noscript><p>The crossword needs JavaScript. Most of what it hints at is written out below.</p></noscript>
+        </div>
+        <div class="xw-clues">
+          <div>
+            <h2 class="xw-clues-title">Across</h2>
+            <ol class="xw-list" data-dir="across"></ol>
+          </div>
+          <div>
+            <h2 class="xw-clues-title">Down</h2>
+            <ol class="xw-list" data-dir="down"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <h2 class="section-title" id="work-title">Work</h2>
+      <ol class="timeline">
+        <li>
+          <p class="tl-years">2026 to now</p>
+          <div>
+            <h3 class="tl-role">Software Engineer <span class="tl-at">at</span> ExodusPoint Capital Management</h3>
+            <p>Building the AI agent platform used across the firm.</p>
+          </div>
+        </li>
+        <li>
+          <p class="tl-years">2024 to 2026</p>
+          <div>
+            <h3 class="tl-role">Software Engineer <span class="tl-at">at</span> Wells Fargo</h3>
+            <p>Built the data pipelines behind the bank’s primary markets platform.</p>
+          </div>
+        </li>
+        <li>
+          <p class="tl-years">2020 to 2024</p>
+          <div>
+            <h3 class="tl-role">B.S. Computer Science <span class="tl-at">at</span> UCLA</h3>
+            <p>Dean’s List.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section wrap" id="safehouse" aria-labelledby="safehouse-title">
+      <div class="project">
+        <div class="project-text">
+          <h2 class="section-title" id="safehouse-title">Safehouse</h2>
+          <p class="project-summary">A prediction-market intelligence platform I built on my own. It turns Polymarket and Kalshi contracts into real-time sentiment indexes by theme, from global economics to climate and energy.</p>
+          <ul class="points">
+            <li>An embedding pipeline sorts thousands of markets into themes, and vector similarity merges duplicate contracts across exchanges into volume-weighted signals.</li>
+            <li>Composite indexes track momentum, dispersion and volatility.</li>
+            <li>Prices stream in over WebSockets and Redis pub/sub, and index values recompute in under a second.</li>
+          </ul>
+          <p class="muted">Built with FastAPI, Next.js, PostgreSQL, TimescaleDB and Redis.</p>
+        </div>
+        <figure class="project-shot">
+          <img src="assets/safehouse.jpg" width="1600" height="1070" loading="lazy" alt="Safehouse home page: a headline reading “Real-time intelligence from the world’s prediction markets” beside live index charts for Global Economics, Geopolitics and Conflict, and Climate and Energy.">
+        </figure>
+      </div>
+
+      <h3 class="subhead">Earlier work</h3>
+      <ul class="earlier">
+        <li>
+          <a href="https://github.com/stovsky/BruinSource">BruinSource</a>
+          <p>A way for UCLA students to join each other’s projects as outside collaborators.</p>
+          <p class="muted">React, Express, PostgreSQL</p>
+        </li>
+        <li>
+          <a href="https://github.com/stovsky/busy">Crowdflow</a>
+          <p>Crowd-sourced, real-time ratings of how busy places are right now.</p>
+          <p class="muted">React, Firestore, Google Maps API</p>
+        </li>
+        <li>
+          <a href="https://endoverdose.net/">End Overdose data analysis</a>
+          <p>Research for a nonprofit on which survey factors best predict a drug overdose.</p>
+          <p class="muted">Python, scikit-learn, pandas</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <div class="about">
+        <img class="about-photo" src="assets/tyler.jpg" width="1000" height="1250" loading="lazy" alt="Tyler laughing in a light blue shirt, arms crossed, in front of a building with tall windows.">
+        <div class="about-text">
+          <h2 class="section-title" id="about-title">About</h2>
+          <p>I got into software engineering at UCLA, and spent two years as a mentor with MentorSEAS, helping new engineering students find their way around the school.</p>
+          <p>These days I live in New York. Outside work I play chess, do the crossword (which explains the top of this page), spend time with friends, and watch Christopher Nolan movies.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Get in touch</h2>
+      <p>My inbox is open. Whether it’s about agents, infrastructure or a crossword clue, send me a note.</p>
+      <p class="contact-actions">
+        <a class="btn" href="mailto:tylerstovsky@gmail.com">Email me</a>
+        <a href="https://github.com/stovsky">GitHub</a>
+        <a href="https://www.linkedin.com/in/tyler-stovsky">LinkedIn</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p class="muted">© 2026 Tyler Stovsky</p>
+  </footer>
+
+  <script src="crossword.js" defer></script>
+  <script src="site.js" defer></script>
+</body>
+</html>

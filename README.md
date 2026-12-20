@@ -1,41 +1,14 @@
-Yes, you can fork this repo. Please give proper credit by linking back to [brittanychiang.com](https://brittanychiang.com). Thanks!
+# stovsky.com
 
-## 🛠 Installation & Set Up
+Personal site of Tyler Stovsky. Plain HTML, CSS and JavaScript with no build step.
 
-1. Install the Gatsby CLI
+- `site/` is what gets published. `index.html` is the page, `crossword.js` runs the hero puzzle, `site.js` highlights the current section in the nav.
+- Pushing to `code` deploys to GitHub Pages through `.github/workflows/pages.yml`.
 
-   ```sh
-   npm install -g gatsby-cli
-   ```
+Preview locally:
 
-2. Install and use the correct version of Node using [NVM](https://github.com/nvm-sh/nvm)
+```sh
+python3 -m http.server 4321 --directory site
+```
 
-   ```sh
-   nvm install
-   ```
-
-3. Install dependencies
-
-   ```sh
-   yarn
-   ```
-
-4. Start the development server
-
-   ```sh
-   npm start
-   ```
-
-## 🚀 Building and Running for Production
-
-1. Generate a full static production build
-
-   ```sh
-   npm run build
-   ```
-
-1. Preview the site as it will appear once deployed
-
-   ```sh
-   npm run serve
-   ```
+The previous Gatsby version of the site is in this branch's history.

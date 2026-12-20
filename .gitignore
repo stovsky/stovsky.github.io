@@ -1,11 +1,6 @@
-# Project dependencies
-.cache
-node_modules
-yarn-error.log
-package-lock.json
-
-# Build directory
-/public
 .DS_Store
-
-.vscode/
+# Leftovers from the old Gatsby site
+node_modules/
+.cache/
+public/
+static/
