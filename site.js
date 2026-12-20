@@ -1,6 +1,11 @@
 (() => {
   "use strict";
 
+  // The old version of this site installed a service worker. Remove any that remain.
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((reg) => reg.unregister()));
+  }
+
   const header = document.querySelector(".site-header");
   const links = [...document.querySelectorAll('.site-header nav a[href^="#"]')];
   const sections = links
