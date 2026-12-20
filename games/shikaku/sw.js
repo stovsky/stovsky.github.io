@@ -3,7 +3,7 @@
 // come from that saved copy first, so the game opens instantly with or without signal.
 // When you change any of the files below, bump VERSION: browsers notice the new worker,
 // save the new files in the background, and use them from the next visit on.
-const VERSION = "shikaku-v2";
+const VERSION = "shikaku-v7";
 const FILES = [
   "/games/shikaku/",
   "/games/shikaku/shikaku.js",
@@ -49,7 +49,8 @@ self.addEventListener("fetch", (event) => {
       const cache = await caches.open(VERSION);
       // Any address for the page itself (with or without index.html or a ?query) gets the saved page.
       const isPage = request.mode === "navigate";
-      const saved = await cache.match(isPage ? "/games/shikaku/" : request, { ignoreSearch: isPage });
+      // ignoreSearch: the page asks for /styles.css?v=2 and the saved copy is /styles.css.
+      const saved = await cache.match(isPage ? "/games/shikaku/" : request, { ignoreSearch: true });
       if (saved) return saved;
       try {
         const response = await fetch(request);

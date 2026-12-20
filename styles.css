@@ -477,6 +477,10 @@ h1 {
 
 /* ---------- About ---------- */
 
+/* The link from About to the games page. */
+/* One blank line below the last paragraph (one line-height). */
+.about-games { margin-top: 1.6em; }
+
 .about {
   display: grid;
   grid-template-columns: minmax(0, 26rem) minmax(0, 36rem);
