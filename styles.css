@@ -305,9 +305,10 @@ h1 {
 .cell.revealed:not(.given) input { color: var(--chambray); }
 
 .cell.typing input { animation: type-in 420ms var(--ease-out) both; }
+/* The letter fades in through its color, not opacity: iPhone Safari drops a tap on a
+   link if something goes from opacity 0 to visible while the tap is happening. */
 @keyframes type-in {
-  from { opacity: 0; transform: translateY(18%); }
-  to { opacity: 1; transform: none; }
+  from { color: transparent; transform: translateY(18%); }
 }
 .cell.flash { animation: flash 1300ms var(--ease-out); }
 @keyframes flash {

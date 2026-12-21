@@ -493,6 +493,8 @@
       window.setTimeout(() => {
         cell.input.value = cell.answer;
         cell.el.classList.add("typing");
+        // Drop the animation once it ends so nothing stays attached to the grid.
+        cell.input.addEventListener("animationend", () => cell.el.classList.remove("typing"), { once: true });
         if (i === nameCells.length - 1) introRunning = false;
       }, 350 + i * 85);
     });
