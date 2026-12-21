@@ -56,7 +56,9 @@
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
-.sk-back:hover { color: var(--ink); }
+@media (hover: hover) {
+  .sk-back:hover { color: var(--ink); }
+}
 .sk-timer { font-weight: 700; }
 
 .sk-grid {
@@ -200,14 +202,18 @@
   transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
 }
 .sk-sizes button span { font-weight: 400; color: var(--slate); margin-left: 4px; }
-.sk-sizes button:hover { border-color: var(--ink); background: var(--paper); }
+@media (hover: hover) {
+  .sk-sizes button:hover { border-color: var(--ink); background: var(--paper); }
+}
 .sk-sizes button[aria-checked="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 .sk-sizes button[aria-checked="true"] span { color: rgb(255 255 255 / 0.7); }
 
 .sk-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .sk-buttons .btn-quiet:disabled,
 .sk-done .btn-quiet:disabled { opacity: 0.45; cursor: default; }
-.sk-buttons .btn-quiet:disabled:hover { border-color: var(--line); background: transparent; }
+@media (hover: hover) {
+  .sk-buttons .btn-quiet:disabled:hover { border-color: var(--line); background: transparent; }
+}
 
 @media (max-width: 960px) {
   .sk {

@@ -66,7 +66,11 @@ a {
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.2em;
 }
-a:hover { color: var(--ink); }
+@media (hover: hover) {
+  a:hover { color: var(--ink); }
+}
+/* Taps on links and buttons act right away: no double-tap-to-zoom wait on phones. */
+a, button { touch-action: manipulation; }
 
 :focus-visible {
   outline: 2px solid var(--chambray);
@@ -125,7 +129,9 @@ img { display: block; max-width: 100%; height: auto; }
   color: var(--ink);
   text-decoration: none;
 }
-.wordmark:hover { color: var(--ink); }
+@media (hover: hover) {
+  .wordmark:hover { color: var(--ink); }
+}
 
 /* A single crossword square: the first square of the puzzle. */
 .mark {
@@ -150,7 +156,9 @@ img { display: block; max-width: 100%; height: auto; }
   font-size: 8px;
   font-weight: 600;
 }
-.wordmark:hover .mark { background: var(--sun); }
+@media (hover: hover) {
+  .wordmark:hover .mark { background: var(--sun); }
+}
 
 .site-header nav {
   display: flex;
@@ -166,7 +174,9 @@ img { display: block; max-width: 100%; height: auto; }
   text-decoration: none;
   transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
-.site-header nav a:hover { color: var(--ink); background: rgb(207 224 242 / 0.55); }
+@media (hover: hover) {
+  .site-header nav a:hover { color: var(--ink); background: rgb(207 224 242 / 0.55); }
+}
 .site-header nav a[aria-current] { color: var(--ink); background: var(--chambray-wash); }
 .site-header nav a.nav-cta {
   margin-left: 8px;
@@ -174,8 +184,10 @@ img { display: block; max-width: 100%; height: auto; }
   color: var(--paper);
   background: var(--ink);
 }
-.site-header nav a.nav-cta:hover,
 .site-header nav a.nav-cta[aria-current] { color: var(--paper); background: var(--chambray); }
+@media (hover: hover) {
+  .site-header nav a.nav-cta:hover { color: var(--paper); background: var(--chambray); }
+}
 
 /* ---------- Hero ---------- */
 
@@ -331,7 +343,9 @@ h1 {
   cursor: pointer;
   transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
 }
-.btn-quiet:hover { border-color: var(--ink); background: var(--paper); }
+@media (hover: hover) {
+  .btn-quiet:hover { border-color: var(--ink); background: var(--paper); }
+}
 
 .xw-clues {
   display: grid;
@@ -361,7 +375,9 @@ h1 {
   border-radius: 4px;
   cursor: pointer;
 }
-.xw-list button:hover .clue-text { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; }
+@media (hover: hover) {
+  .xw-list button:hover .clue-text { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; }
+}
 .xw-list .clue-num {
   font-weight: 800;
   text-align: right;
@@ -520,7 +536,9 @@ h1 {
   border-radius: 6px;
   transition: background-color 160ms var(--ease-out);
 }
-.btn:hover { background: var(--chambray); color: var(--paper); }
+@media (hover: hover) {
+  .btn:hover { background: var(--chambray); color: var(--paper); }
+}
 
 .site-footer {
   padding-block: 32px 48px;

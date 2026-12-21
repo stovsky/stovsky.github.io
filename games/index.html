@@ -23,7 +23,7 @@
   <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/styles.css?v=4">
   <style>
     .games-page { padding-block: clamp(32px, 5vw, 56px) var(--section-space); }
     .games-page .lede { max-width: 40ch; }
@@ -47,7 +47,9 @@
       overflow: hidden;
       transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
     }
-    .game:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+    @media (hover: hover) {
+      .game:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+    }
     .game:focus-visible { outline: 3px solid var(--chambray); outline-offset: 4px; }
     .game img {
       display: block;

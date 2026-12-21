@@ -2,7 +2,7 @@
 // On install it saves every file the page needs. Pages and files come from the
 // network when it answers quickly, and from the saved copy when it doesn't.
 // When you change the list of files below, bump VERSION.
-const VERSION = "more-or-less-v7";
+const VERSION = "more-or-less-v8";
 const FILES = [
   "/games/more-or-less/",
   "/games/more-or-less/mol.js",
