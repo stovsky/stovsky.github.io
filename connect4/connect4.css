@@ -1,0 +1,246 @@
+/* The Connect 4 proof article. Builds on the site's tokens in /styles.css. */
+
+:root {
+  --code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --dim-open: #cddcea;
+  --dim-end: #c3ccd5;
+}
+
+.c4-page { --side: 348px; --measure: 42rem; padding-block: clamp(32px, 4.5vw, 56px) var(--section-space); }
+
+/* The summary lines up with the board in the figure below it. */
+.c4-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px clamp(28px, 4vw, 48px); align-items: start; }
+.c4-hero h1 { max-width: 14ch; }
+.c4-hero .lede { margin-top: 0.3em; font-size: 1.25rem; line-height: 1.45; max-width: 46ch; }
+.c4-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; font-size: 1rem; }
+.c4-links .btn { min-height: 44px; padding-inline: 18px; }
+
+/* Each section has its heading in a side column that stays in view beside the text. */
+.c4-section { padding-top: clamp(64px, 8vw, 104px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 64px); }
+.c4-section .section-title { font-size: clamp(1.75rem, 3vw, 2.125rem); line-height: 1.12; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+.c4-section > .fig { grid-column: 1 / -1; margin-top: clamp(20px, 3vw, 36px); }
+@media (min-width: 961px) {
+  .c4-hero { grid-template-columns: minmax(0, 1fr) var(--side); }
+  .c4-section { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
+  .c4-section .section-title { align-self: start; margin-top: -0.1em; }
+  /* Not where a full-width figure follows, because the heading would slide over it. */
+  .c4-section:not(:has(> .fig)) .section-title { position: sticky; top: 104px; }
+}
+
+.c4-text > :not(.fig) { max-width: var(--measure); }
+.c4-text p + p, .c4-text pre + p, .c4-text ul + p, .c4-text dl + p, .c4-text ol + p { margin-top: 1em; }
+.c4-text h3 {
+  margin-top: clamp(36px, 4.5vw, 52px);
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.c4-text h3.first { margin-top: 0; }
+.c4-text .points { margin: 1.25em 0; }
+.c4-text code { font-family: var(--code); font-size: 0.88em; }
+
+.lean {
+  margin: 1.5em 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  font: 0.9375rem/1.6 var(--code);
+  tab-size: 2;
+}
+.lean b { font-weight: 700; color: var(--chambray); }
+
+.c4-terms { margin: 1.25em 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; }
+.c4-terms dt { font-family: var(--code); font-size: 0.9375rem; font-weight: 700; padding-top: 0.15em; }
+
+/* ---------- Figures ---------- */
+
+.fig { margin-top: clamp(32px, 5vw, 64px); }
+.c4-text .fig { margin-block: 32px 0; }
+.fig figcaption { max-width: var(--measure); margin-top: 20px; font-size: 1rem; line-height: 1.5; color: var(--slate); }
+.fig figcaption .if-list { display: none; }
+.fig figcaption b { color: var(--ink); font-weight: 700; }
+
+/* Map or graph on the left, the board or details beside it. */
+.fig-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  gap: 24px clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+@media (min-width: 961px) {
+  .fig-side { position: sticky; top: 100px; }
+}
+
+/* Text that changes sits on top of hidden copies of everything it could say, so its box is always
+   as tall as the longest one and nothing below it moves. */
+.stack { display: grid; }
+.stack > * { grid-area: 1 / 1; min-width: 0; }
+.stack > .room { visibility: hidden; }
+
+.fig-status {
+  min-height: 5.65em;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  background: var(--chambray-wash);
+  border-radius: 6px;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.fig-status strong { font-weight: 800; }
+.fig-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.btn-quiet:disabled { opacity: 0.45; cursor: default; }
+@media (hover: hover) {
+  .btn-quiet:disabled:hover { border-color: var(--line); background: transparent; }
+}
+
+/* ---------- The map of positions ---------- */
+
+.map { position: relative; }
+.map canvas { display: block; width: 100%; cursor: crosshair; }
+.map-labels span {
+  position: absolute;
+  left: 0;
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.map-path { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.map-path polyline { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.map-path rect { fill: var(--sun); stroke: var(--ink); stroke-width: 1.5; }
+.map-path rect.end { fill: var(--ink); }
+.map-path rect.peek { fill: none; stroke-width: 2; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 20px; padding: 0; list-style: none; font-size: 0.9375rem; color: var(--slate); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend i { width: 12px; height: 12px; flex: none; border: 1.5px solid var(--ink); }
+.legend .is-open { background: var(--chambray); border-color: var(--chambray); }
+.legend .is-end { background: var(--ink); }
+.legend .is-path { background: var(--sun); }
+.legend .is-proved { background: var(--paper); }
+.legend .is-run { border-style: dashed; }
+.legend .is-off { background: var(--dim-open); border-color: var(--dim-open); }
+
+.fig-check { margin-top: 20px; font-size: 1rem; line-height: 1.5; color: var(--slate); }
+.fig-check strong { font-weight: 700; color: var(--meadow); }
+
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- The board: crossword squares with discs in them ---------- */
+
+.board { position: relative; }
+.board svg { display: block; width: 100%; height: auto; overflow: visible; }
+.board .sq { fill: var(--paper); stroke: var(--ink); stroke-width: 2; transition: fill 160ms var(--ease-out); }
+.board .sq.won { fill: var(--meadow-wash); }
+.board .num { font: 600 11px var(--font); fill: var(--ink); }
+.board .you { fill: var(--sun); stroke: var(--ink); stroke-width: 2; }
+.board .bot { fill: var(--ink); }
+.board .ghost { fill: none; stroke: var(--slate); stroke-width: 2; stroke-dasharray: 4 4; }
+.board-cols { position: absolute; inset: 0; display: flex; }
+.board-cols button { flex: 1; padding: 0; background: none; border: 0; border-radius: 0; cursor: pointer; }
+.board-cols button[aria-disabled="true"] { cursor: default; }
+.board-cols button:focus-visible { outline: 3px solid var(--chambray); outline-offset: -3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .board .drop { animation: drop 420ms cubic-bezier(0.5, 0, 0.75, 0.6) both; }
+}
+@keyframes drop {
+  0% { transform: translateY(var(--from)); opacity: 0; }
+  1% { opacity: 1; }
+  78% { transform: none; animation-timing-function: ease-out; }
+  88% { transform: translateY(-5px); animation-timing-function: ease-in; }
+  100% { transform: none; }
+}
+
+.replies { display: flex; margin-top: 8px; font-size: 0.8125rem; line-height: 1.2; color: var(--slate); text-align: center; }
+.replies span { flex: 1; min-height: 1.2em; }
+
+/* ---------- The proof map ---------- */
+
+.proof { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(8, 58px); gap: 34px 14px; }
+.proof svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.proof path { fill: none; stroke: var(--line); stroke-width: 2; transition: stroke 160ms var(--ease-out); }
+.proof path.on { stroke: var(--chambray); }
+.proof button {
+  position: relative;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--slate);
+  background: var(--haze);
+  border: 2px solid #b9c4ce;
+  border-radius: 0;
+  cursor: pointer;
+  text-wrap: balance;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.proof button.run { border-style: dashed; }
+.proof button.on { color: var(--ink); background: var(--paper); border-color: var(--ink); }
+.proof button[aria-pressed="true"] { color: var(--ink); background: var(--sun); border-color: var(--ink); }
+@media (hover: hover) {
+  .proof button:hover { color: var(--ink); border-color: var(--ink); }
+}
+.proof-card .fig-buttons { margin: 0 0 18px; }
+.proof-card h3 { margin: 0 0 8px; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
+.proof-card p + p { margin-top: 10px; }
+.proof-card .lean { margin: 16px 0; padding: 12px 14px; font-size: 0.8125rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.proof-card .muted { font-size: 0.9375rem; }
+
+/* ---------- Small figures ---------- */
+
+.shifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 28px; }
+.shifts svg { display: block; width: 100%; height: auto; overflow: visible; }
+.shifts h4 { margin: 14px 0 4px; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
+.shifts p { font-size: 1rem; line-height: 1.45; color: var(--slate); }
+.shifts code { font-family: var(--code); font-size: 0.9em; color: var(--ink); }
+.shifts .sq { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.shifts .sq.on { fill: var(--chambray); }
+.shifts .sq.last { fill: var(--sun); }
+.shifts .wall { fill: none; stroke: var(--slate); stroke-width: 1.5; stroke-dasharray: 4 4; }
+
+.bars { width: 100%; border-collapse: collapse; }
+.bars th, .bars td { padding: 10px 0; font-size: 1rem; font-weight: 400; text-align: left; line-height: 1.35; border: 0; }
+.bars th { width: 13.5em; padding-right: 16px; }
+.bars td { position: relative; }
+.bars .bar { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.bars .bar::before { content: ""; flex: none; width: calc(var(--v) * (100% - 9.5em)); min-width: 2px; height: 20px; background: var(--chambray); border-radius: 0 4px 4px 0; }
+.bars .bar.open::before { border-radius: 0; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
+
+.refs { padding-left: 1.4em; display: grid; gap: 10px; }
+.refs li::marker { font-variant-numeric: normal; }
+
+@media (max-width: 960px) {
+  .fig-split { grid-template-columns: minmax(0, 1fr); }
+  .fig-explore .fig-side { order: -1; width: 100%; max-width: 26rem; }
+  /* The card changes length, so it goes last and the caption stays put. */
+  .fig-proof { display: flex; flex-direction: column; }
+  .fig-proof .fig-split { display: contents; }
+  .fig-proof figcaption { order: 1; }
+  .fig-proof .proof-card { order: 2; margin-top: 28px; }
+  .c4-page { --side: 100%; }
+}
+@media (max-width: 640px) {
+  .c4-terms { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .c4-terms dd { margin-bottom: 12px; }
+  .lean { padding: 14px; font-size: 0.8125rem; }
+  /* No room for arrows, so the graph becomes a list. Colors still show what rests on what. */
+  .proof { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 8px; }
+  .proof svg, .fig figcaption .if-lines { display: none; }
+  .fig figcaption .if-list { display: inline; }
+  .proof button { grid-area: auto !important; min-height: 52px; }
+  .shifts { grid-template-columns: minmax(0, 1fr); }
+  .shifts > div { display: grid; grid-template: auto 1fr / 132px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  .shifts svg { grid-row: span 2; }
+  .shifts h4 { margin-top: 0; }
+  .bars tr { display: block; padding: 8px 0; }
+  .bars th, .bars td { display: block; width: auto; padding: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board .sq, .proof path, .proof button { transition: none; }
+}

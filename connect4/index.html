@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect 4, verified in Lean | Tyler Stovsky</title>
+  <meta name="description" content="A formal proof, checked by the Lean theorem prover, that a Connect 4 program wins every possible game. Explore how 118 theorems fit together.">
+  <link rel="canonical" href="https://stovsky.com/connect4/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tyler Stovsky">
+  <meta property="og:url" content="https://stovsky.com/connect4/">
+  <meta property="og:title" content="Connect 4, verified in Lean">
+  <meta property="og:description" content="A formal proof that a Connect 4 program wins every possible game, and a map of how it fits together.">
+  <meta property="og:image" content="https://stovsky.com/assets/og-connect4.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The words “Connect 4, verified in Lean” beside a finished Connect 4 game with the bot’s winning diagonal shaded.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Connect 4, verified in Lean">
+  <meta name="twitter:description" content="A formal proof that a Connect 4 program wins every possible game, and a map of how it fits together.">
+  <meta name="twitter:image" content="https://stovsky.com/assets/og-connect4.png">
+
+  <meta name="theme-color" content="#EEF3F6">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="connect4.css?v=8">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/">
+        <span class="mark" aria-hidden="true"><span class="mark-num">1</span>T</span>
+        <span>Tyler Stovsky</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="/#work">Work</a>
+        <a href="/#safehouse" aria-current="true">Projects</a>
+        <a href="/#about">About</a>
+        <a href="/games/">Games</a>
+        <a class="nav-cta" href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap c4-page">
+    <div class="c4-hero">
+      <h1>Connect 4, verified&nbsp;in&nbsp;Lean</h1>
+      <div>
+        <p class="lede">A Connect 4 program with a formal proof, written and checked in Lean, that it wins every possible game. On a small board, every game fits in one picture.</p>
+        <p class="c4-links"><a class="btn" href="unbeatable-connect4.pdf">Read the paper (PDF)</a> <a href="https://github.com/stovsky/connect4-lean">Code on GitHub</a></p>
+      </div>
+    </div>
+
+    <figure class="fig fig-explore" id="every-game">
+      <div class="fig-split">
+        <div>
+          <ul class="legend">
+            <li><i class="is-open"></i>Your turn</li>
+            <li><i class="is-end"></i>Game over, the bot won</li>
+            <li><i class="is-path"></i>Your game so far</li>
+            <li><i class="is-off"></i>No longer possible</li>
+          </ul>
+          <div class="map" data-map></div>
+        </div>
+        <div class="fig-side">
+          <div class="fig-status stack"><p data-status aria-live="polite">Loading every position.</p></div>
+          <div class="board" data-board></div>
+          <div class="fig-buttons">
+            <button type="button" class="btn-quiet" data-do="random" disabled>Random game</button>
+            <button type="button" class="btn-quiet" data-do="back" disabled>Back</button>
+            <button type="button" class="btn-quiet" data-do="reset" disabled>Start over</button>
+          </div>
+          <p class="fig-check" data-check></p>
+        </div>
+      </div>
+      <figcaption><b>Figure 1. Every game you could play on a 6 by 4 board.</b> You go first. Each square is one position after the bot has answered, and each band is one move later than the band above. Drop a disc to see what’s still possible, or select any square to jump to it.</figcaption>
+      <noscript><p>This figure needs JavaScript. It shows 36,322 positions where it’s your turn and 33,141 finished games, all won by the bot.</p></noscript>
+    </figure>
+
+    <section class="c4-section" aria-labelledby="claim">
+      <h2 class="section-title" id="claim">The claim</h2>
+      <div class="c4-text">
+      <p>Connect 4 was solved in 1988, by James Allen and then Victor Allis: on the standard board, whoever goes first can always win. But knowing that a winning strategy exists doesn’t show that a particular program plays it correctly.</p>
+      <p>These two theorems are about one particular program:</p>
+<pre class="lean" tabindex="0"><b>theorem</b> unbeatable_7x6 :
+  Wins botMove .first
+    (.start : Position 7 6)
+
+<b>theorem</b> unbeatable_6x4 :
+  Wins botMove .second
+    (.start : Position 6 4)</pre>
+      <dl class="c4-terms">
+        <dt>Wins</dt><dd>Every possible game ends with the bot making four in a row.</dd>
+        <dt>botMove</dt><dd>The function that picks the bot’s move. It’s the same function the playable version calls, not a simplified copy.</dd>
+        <dt>.first, .second</dt><dd>Which player the bot is.</dd>
+        <dt>.start</dt><dd>The empty board, 7 wide and 6 high, or 6 wide and 4 high.</dd>
+      </dl>
+      <p>Tests try some games. <code>Wins</code> covers all of them, using three rules:</p>
+      <ul class="points">
+        <li>If the game is over, the bot must have won it.</li>
+        <li>On the bot’s turn, it plays its move, and the result must be a win.</li>
+        <li>On your turn, the result must be a win for <em>every</em> legal move you have.</li>
+      </ul>
+      <p>Figure 1 is those three rules, applied until there’s nothing left to check.</p>
+      </div>
+
+    </section>
+
+    <section class="c4-section" aria-labelledby="map-title">
+      <h2 class="section-title" id="map-title">How the proof fits together</h2>
+      <div class="c4-text">
+        <p>Lean accepts a theorem only if every step follows from something it has already checked. The proof is 118 theorems, and these are the ones that carry the weight. Select one to see what it rests on.</p>
+      </div>
+      <figure class="fig fig-proof">
+        <div class="fig-split">
+          <div>
+            <ul class="legend">
+              <li><i class="is-proved"></i>Checked by Lean’s core</li>
+              <li><i class="is-run"></i>Lean ran the solver and used the answer</li>
+            </ul>
+            <div class="proof" data-proof></div>
+          </div>
+          <div class="fig-side proof-card" data-card></div>
+        </div>
+        <figcaption><b>Figure 2. What rests on what.</b> <span class="if-lines">Each line runs from a result down to one it uses,</span><span class="if-list">The boxes with dark outlines are the results the yellow one rests on,</span> taken from Lean’s own record of the proof. A few boxes stand for a small group of related theorems.</figcaption>
+      </figure>
+    </section>
+
+    <section class="c4-section" aria-labelledby="ideas">
+      <h2 class="section-title" id="ideas">The ideas behind it</h2>
+      <div class="c4-text">
+        <h3 class="first">Give every position a value</h3>
+        <p>A position is worth 1 if the player to move can force a win, 0 if it’s a draw, and −1 if they lose against perfect play. If your opponent just made four in a row, that’s −1. If the board is full, 0. Otherwise it’s the best of your moves, where each move is worth the opposite of what it leaves your opponent.</p>
+        <p>That definition is short enough to trust by reading it, and far too slow to run. Everything else is a faster way to get the same number, with a proof that it is the same number.</p>
+
+        <h3>Find a line with two shifts</h3>
+        <p>The fast board is a 64-bit number with one bit per cell. Moving one column over is a shift by 7, so four in a row takes two shifts and two ANDs.</p>
+      <figure class="fig">
+        <div class="shifts" data-shifts></div>
+        <figcaption><b>Figure 3. Four in a row, without a loop.</b> The danger is a line that runs off the top of one column and into the bottom of the next. The dashed row is an extra bit above each column that is always 0, and the proof shows that it stops every such line.</figcaption>
+      </figure>
+        <h3>Remember results, but never a false one</h3>
+        <p>Different move orders reach the same position, so the search keeps a cache. The rule is that every entry is a true bound on the value of its position. An empty cache obeys the rule, and the proof shows that each step of the search keeps it, whatever the cache already held.</p>
+        <p>Some versions of this technique are known to give wrong answers when the search stops at a fixed depth <a href="#ref-2">[2]</a>. This search always runs to the end of the game, so each position has just one true value to be right about.</p>
+
+        <h3>Skip moves that can’t matter</h3>
+        <p>The solver uses alpha-beta pruning: once one move is good enough, the rest can’t change the result, so it stops looking. That had been proved correct before <a href="#ref-1">[1]</a>, and this project proves it for its own search.</p>
+        <p>Threats save even more. If you can complete a line, you’ve won, and there’s nothing to search. If a move leaves your opponent a line to complete, it loses, so it can be skipped. And trying the moves that make the most threats first settles most positions quickly.</p>
+        <p>The order needs almost no proof. The best of a list is the same however you sort it, so a mistake in the ordering could make the bot slow, but never wrong.</p>
+      <figure class="fig">
+        <table class="bars">
+          <thead class="unseen"><tr><th scope="col">Search</th><th scope="col">Average positions visited</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Center columns first</th><td><div class="bar open" style="--v: 1">over 26 million</div></td></tr>
+            <tr><th scope="row">+ wins and forced blocks</th><td><div class="bar" style="--v: 0.213">5.6 million</div></td></tr>
+            <tr><th scope="row">+ most threats first</th><td><div class="bar" style="--v: 0.02">0.53 million</div></td></tr>
+          </tbody>
+        </table>
+        <figcaption><b>Figure 4. Average positions visited per search.</b> Measured with a C prototype on 72 positions from just after the opening. Searches stopped at 40 million, which about half of the first group reached, so its true average is higher.</figcaption>
+      </figure>
+        <h3>Never give anything away</h3>
+        <p>The bot’s move always leaves you with exactly the opposite of what the bot had. If the position is worth 1 to the bot, it still is after the bot moves. You can’t lower it either, because the value already assumed your best reply. The board fills up, the game ends, and the only finished game worth 1 to the bot is one it has won.</p>
+      </div>
+    </section>
+
+    <section class="c4-section" aria-labelledby="standard">
+      <h2 class="section-title" id="standard">The standard board</h2>
+      <div class="c4-text">
+        <p>A 7 by 6 board has 4,531,985,219,092 legal positions <a href="#ref-3">[3]</a>, far too many to draw, so the proof works differently here.</p>
+        <p>Early moves are slow to search, so the bot carries an opening book: 398 positions it knows are won. A quick program with no proof behind it suggested them, so none of them are taken on trust. For every reply you could make, the bot must win at once, reach another position in the book, or have the solver confirm the win. Lean checks all 398 this way in about 11 seconds.</p>
+      </div>
+      <figure class="fig fig-explore" id="certificate">
+        <div class="fig-split">
+          <div>
+            <ul class="legend">
+              <li><i class="is-open"></i>Position in the book, your turn</li>
+              <li><i class="is-path"></i>Your game so far</li>
+              <li><i class="is-off"></i>No longer reachable</li>
+            </ul>
+            <div class="map" data-map></div>
+          </div>
+          <div class="fig-side">
+            <div class="fig-status stack"><p data-status aria-live="polite">Loading the opening book.</p></div>
+            <div class="board" data-board></div>
+            <div class="replies" data-replies></div>
+            <div class="fig-buttons">
+              <button type="button" class="btn-quiet" data-do="random" disabled>Random opening</button>
+              <button type="button" class="btn-quiet" data-do="back" disabled>Back</button>
+              <button type="button" class="btn-quiet" data-do="reset" disabled>Start over</button>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Figure 5. The opening book.</b> The bot goes first, in the center. The word under each column says how that reply was settled. Mirror images count as one position.</figcaption>
+      </figure>
+    </section>
+
+    <section class="c4-section" aria-labelledby="trust">
+      <h2 class="section-title" id="trust">What you still have to trust</h2>
+      <div class="c4-text">
+      <p>A proof is only as good as what it assumes. This one assumes:</p>
+      <ul class="points">
+        <li><strong>The rules are right.</strong> The theorems are about the game defined in <code>Spec.lean</code>. If that file described a different game, the proof would be about a different game. It’s 119 lines, meant to be read.</li>
+        <li><strong>Lean’s core is right.</strong> This is a small program that checks every step, plus three standard axioms. Nearly all Lean proofs depend on both.</li>
+        <li><strong>Lean’s compiler is right,</strong> for the dashed boxes in Figure 2. There, Lean compiles the solver, runs it and uses the answer. That covers both headline theorems, but not the proof that the solver itself is correct.</li>
+      </ul>
+      <p>The proof doesn’t cover this page. Figure 1 loads the bot’s answers, exported from Lean, and your browser replays every game with a separate copy of the rules. It would tell you if one didn’t end in a bot win.</p>
+      <p>It also doesn’t say the bot wins <em>quickly</em>. It takes a win when it sees one, but otherwise a slow win and a fast one look the same to it.</p>
+      </div>
+    </section>
+
+    <section class="c4-section" aria-labelledby="made">
+      <h2 class="section-title" id="made">How it was made</h2>
+      <div class="c4-text">
+      <p>I set the goal and the ground rules, and approved the theorem statements before any proving started. No proof could have gaps, no theorem could be weakened to make it easier to prove, and a script had to fail if a proof was missing or an assumption was added. I was assisted by Claude, an AI model made by Anthropic, on the code and the proofs. The finished project passes that script, and anyone can run it.</p>
+      <h3>Check it yourself</h3>
+      <p>With <a href="https://github.com/leanprover/elan">Lean’s installer</a> on your machine, this rebuilds everything and checks every proof. It takes about half a minute on a recent laptop, after Lean has downloaded. The last line starts a version you can play in your browser.</p>
+<pre class="lean" tabindex="0">git clone https://github.com/stovsky/connect4-lean
+cd connect4-lean
+scripts/check.sh
+lake exe connect4</pre>
+      </div>
+    </section>
+
+    <section class="c4-section" aria-labelledby="refs">
+      <h2 class="section-title" id="refs">References</h2>
+      <div class="c4-text">
+      <ol class="refs">
+        <li id="ref-1">Tobias Nipkow, <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2024.1">Alpha-Beta Pruning Verified</a>, 2024. Proves alpha-beta pruning correct in Isabelle, another proof checker.</li>
+        <li id="ref-2">Wieger Wesselink and others, <a href="https://arxiv.org/abs/2509.20138">Formal Verification of Minimax Algorithms</a>, 2025. Includes the counterexample for cached, depth-limited search.</li>
+        <li id="ref-3">John Tromp, <a href="https://tromp.github.io/c4/c4.html">John’s Connect Four Playground</a>. Position counts, solved board sizes and the history of the 1988 solution.</li>
+      </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p class="muted">© 2026 Tyler Stovsky</p>
+  </footer>
+
+  <script src="data.js?v=2" defer></script>
+  <script src="connect4.js?v=5" defer></script>
+</body>
+</html>
