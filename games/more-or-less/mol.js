@@ -240,6 +240,10 @@ function countUp(el, t, v, done) {
 
 // ---------- Playing ----------
 
+// Tell GoatCounter that someone started a run. Does nothing offline or if it's blocked.
+const countPlay = () =>
+  window.goatcounter?.count?.({ path: "play-more-or-less", title: "Started More or Less", event: true });
+
 function start() {
   streak = 0;
   over = false;
@@ -259,6 +263,7 @@ function start() {
 function answer(choice) {
   if (busy || over) return;
   busy = true;
+  if (streak === 0) countPlay(); // the first guess of a run
   const a = valueOf(topic, known);
   const b = valueOf(topic, guess);
   const right = choice === "more" ? b > a : b < a;

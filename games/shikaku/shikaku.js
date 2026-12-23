@@ -199,6 +199,10 @@ function commit(next) {
   render();
 }
 
+// Tell GoatCounter that someone started a puzzle. Does nothing offline or if it's blocked.
+const countPlay = () =>
+  window.goatcounter?.count?.({ path: "play-shikaku", title: "Started Shikaku", event: true });
+
 function addRect(rect) {
   const numbers = puzzle.clues.filter((k) => contains(rect, k.r, k.c)).length;
   if (numbers === 0) {
@@ -213,7 +217,9 @@ function addRect(rect) {
   while (nearby.has(color) && color < COLORS - 1) color++;
   const added = { ...rect, color };
   statusEl.textContent = explain(added);
+  const first = !rects.length && !history.length;
   commit([...kept, added]);
+  if (first) countPlay();
 }
 
 function removeAt(r, c) {
