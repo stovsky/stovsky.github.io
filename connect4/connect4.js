@@ -480,7 +480,7 @@
     const settled = {
       win: (col) => `<strong>The bot wins.</strong> It completes four in a row in column ${col}, so there’s nothing left to check.`,
       book: (col) => `<strong>Settled by the book.</strong> The bot answers ${col}, which leads to another position in the book.`,
-      solver: () => "<strong>Settled by the solver.</strong> The book stops here. The solver searched the rest and confirmed that the bot wins.",
+      solver: () => "<strong>Settled by the solver.</strong> The book stops here. The solver searched the rest and confirmed that the bot wins. To play it out, <a href=\"#check\">run the download</a>.",
     };
     explorer(fig, g, (line) => {
       if (!line.length) return start;

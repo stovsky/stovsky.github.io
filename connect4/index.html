@@ -109,7 +109,7 @@
         <li>On your turn, the result must be a win for <em>every</em> legal move you have.</li>
       </ul>
       <p>Figure 1 is those three rules, applied until there’s nothing left to check.</p>
-      <p>Connect 4 has been studied in Lean before. <a href="https://github.com/wugang6812/six-column-connect-four">An earlier project</a> works out the result for every board six columns wide, which includes the 6 by 4 result here <a href="#ref-4">[4]</a>. It doesn’t rely on Lean’s compiler, so it assumes less than this proof. I’m not aware of an earlier machine-checked proof for the standard 7 by 6 board.</p>
+      <p>Connect 4 has been studied in Lean before. <a href="https://github.com/wugang6812/six-column-connect-four">An earlier project</a> works out the result for every board six columns wide, which includes the 6 by 4 result here <a href="#ref-4">[4]</a>. It doesn’t rely on Lean’s compiler, so it assumes less than this proof. That project proves who can win. This one proves that a particular program always does. I’m not aware of an earlier machine-checked proof for the standard 7 by 6 board.</p>
       </div>
 
     </section>
@@ -220,7 +220,7 @@
       <h2 class="section-title" id="made">How it was made</h2>
       <div class="c4-text">
       <p>I set the goal and the ground rules, and approved the theorem statements before any proving started. No proof could have gaps, no theorem could be weakened to make it easier to prove, and a script had to fail if a proof was missing or an assumption was added. I was assisted by Claude, an AI model made by Anthropic, on the code and the proofs. The finished project passes that script, and anyone can run it.</p>
-      <h3>Check it yourself</h3>
+      <h3 id="check">Check it yourself</h3>
       <p>With <a href="https://github.com/leanprover/elan">Lean’s installer</a> on your machine, this rebuilds everything and checks every proof. It takes about half a minute on a recent laptop, after Lean has downloaded. The last line starts a version you can play in your browser.</p>
 <pre class="lean" tabindex="0">git clone https://github.com/stovsky/connect4-lean
 cd connect4-lean
@@ -247,7 +247,7 @@ lake exe connect4</pre>
   </footer>
 
   <script src="data.js?v=2" defer></script>
-  <script src="connect4.js?v=5" defer></script>
+  <script src="connect4.js?v=6" defer></script>
   <script data-goatcounter="https://tstov.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
