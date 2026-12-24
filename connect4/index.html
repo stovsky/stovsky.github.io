@@ -53,7 +53,7 @@
     <div class="c4-hero">
       <h1>Connect 4, verified&nbsp;in&nbsp;Lean</h1>
       <div>
-        <p class="lede">A Connect 4 program with a formal proof, written and checked in Lean, that it wins every possible game. On a small board, every game fits in one picture.</p>
+        <p class="lede">A Connect 4 program with a formal proof, written and checked in Lean, that it wins every possible game. On the standard board, the program goes first. On a smaller 6 by 4 board, you go first, and every game fits in one picture.</p>
         <p class="c4-links"><a class="btn" href="unbeatable-connect4.pdf" data-goatcounter-click="open-connect4-paper">Read the paper (PDF)</a> <a href="https://github.com/stovsky/connect4-lean" data-goatcounter-click="click-connect4-code">Code on GitHub</a></p>
       </div>
     </div>
@@ -98,7 +98,7 @@
     (.start : Position 6 4)</pre>
       <dl class="c4-terms">
         <dt>Wins</dt><dd>Every possible game ends with the bot making four in a row.</dd>
-        <dt>botMove</dt><dd>The function that picks the bot’s move. It’s the same function the playable version calls, not a simplified copy.</dd>
+        <dt>botMove</dt><dd>The function that picks the bot’s move. The version you can download calls this same function. The board on this page uses answers exported from it.</dd>
         <dt>.first, .second</dt><dd>Which player the bot is.</dd>
         <dt>.start</dt><dd>The empty board, 7 wide and 6 high, or 6 wide and 4 high.</dd>
       </dl>
@@ -109,6 +109,7 @@
         <li>On your turn, the result must be a win for <em>every</em> legal move you have.</li>
       </ul>
       <p>Figure 1 is those three rules, applied until there’s nothing left to check.</p>
+      <p>Connect 4 has been studied in Lean before. <a href="https://github.com/wugang6812/six-column-connect-four">An earlier project</a> works out the result for every board six columns wide, which includes the 6 by 4 result here <a href="#ref-4">[4]</a>. It doesn’t rely on Lean’s compiler, so it assumes less than this proof. I’m not aware of an earlier machine-checked proof for the standard 7 by 6 board.</p>
       </div>
 
     </section>
@@ -235,6 +236,7 @@ lake exe connect4</pre>
         <li id="ref-1">Tobias Nipkow, <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2024.1">Alpha-Beta Pruning Verified</a>, 2024. Proves alpha-beta pruning correct in Isabelle, another proof checker.</li>
         <li id="ref-2">Wieger Wesselink and others, <a href="https://arxiv.org/abs/2509.20138">Formal Verification of Minimax Algorithms</a>, 2025. Includes the counterexample for cached, depth-limited search.</li>
         <li id="ref-3">John Tromp, <a href="https://tromp.github.io/c4/c4.html">John’s Connect Four Playground</a>. Position counts, solved board sizes and the history of the 1988 solution.</li>
+        <li id="ref-4">GPT, Claude and Gemini, <a href="https://github.com/wugang6812/six-column-connect-four">A Complete Classification of Six-Column Connect Four</a>, 2026. Published on GitHub by wugang6812. Proves who wins, or that it’s a draw, at every height.</li>
       </ol>
       </div>
     </section>
