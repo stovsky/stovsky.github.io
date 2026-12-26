@@ -1,16 +1,14 @@
 /* Shikaku. Builds on the site's tokens in /styles.css. */
 
 :root {
-  --brick: #a8432c;
-  --brick-wash: #f6ddd5;
-  --tint-0: var(--chambray-wash);
-  --tint-1: var(--meadow-wash);
-  --tint-2: #fbeebd;
-  --tint-3: #e1e7ed;
-  --tint-4: #f1e3cd;
+  --tint-0: var(--sage);
+  --tint-1: var(--warm);
+  --tint-2: #f5d98b;
+  --tint-3: #7fb091;
+  --tint-4: #f9d2bb;
 }
 
-.sk-page { padding-block: clamp(32px, 5vw, 56px) var(--section-space); }
+.sk-page { padding-block: clamp(20px, 3.2vw, 48px) var(--section-space); }
 
 /* Board on the left from the top of the page; title, rules and settings beside it. */
 .sk {
@@ -30,7 +28,7 @@
 .sk-side { grid-area: side; }
 .sk-controls { grid-area: controls; display: grid; gap: 12px; }
 
-.sk-intro h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+.sk-intro h1 { font-size: clamp(2.75rem, 5.6vw, 5rem); }
 .sk-intro .lede { margin-top: 16px; font-size: clamp(1.125rem, 1.6vw, 1.25rem); }
 
 /* ---------- Board ---------- */
@@ -48,64 +46,66 @@
   font-weight: 600;
   padding: 0;
   margin-left: 6px;
-  color: var(--chambray);
+  color: inherit;
   background: none;
   border: 0;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.2em;
+  /* Written out in full: Safari ignores the one-line version. */
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.24em;
   cursor: pointer;
 }
 @media (hover: hover) {
-  .sk-back:hover { color: var(--ink); }
+  .sk-back:hover { text-decoration-thickness: 3px; }
 }
-.sk-timer { font-weight: 700; }
+.sk-timer { font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .sk-grid {
-  --cell: calc((100cqi - 5px) / var(--cols));
+  --cell: calc(100cqi / var(--cols));
   display: grid;
   grid-template-columns: repeat(var(--cols), var(--cell));
   grid-auto-rows: var(--cell);
   width: max-content;
-  margin: 2.5px;
+  color: var(--ink);
   background: var(--paper);
-  box-shadow: 0 0 0 2.5px var(--ink);
+  border-radius: 4px;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   cursor: crosshair;
 }
-.sk-grid:focus-visible { outline: 3px solid var(--chambray); outline-offset: 6px; }
+.sk-grid:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
 /* A finished board can't be edited, so swipes on it scroll the page again. */
 .sk-grid.is-solved { cursor: default; touch-action: auto; }
 
 .sk-cell {
-  box-shadow: inset -1px -1px 0 var(--line);
+  box-shadow: inset -1px -1px 0 #c3d3c1;
   pointer-events: none;
 }
 .sk-grid:focus-visible .sk-cell.is-cursor {
   z-index: 4;
-  box-shadow: inset 0 0 0 3px var(--chambray);
+  box-shadow: inset 0 0 0 3px var(--ink);
 }
 
 .sk-layer { display: contents; }
 
 .sk-rect {
   z-index: 1;
-  margin: 3px;
+  margin: 2px;
+  border: 2px solid var(--ink);
   border-radius: 4px;
   pointer-events: none;
 }
-.sk-rect.is-good { border: 2px solid var(--ink); }
 .sk-rect.tint-0 { background: var(--tint-0); }
 .sk-rect.tint-1 { background: var(--tint-1); }
 .sk-rect.tint-2 { background: var(--tint-2); }
 .sk-rect.tint-3 { background: var(--tint-3); }
 .sk-rect.tint-4 { background: var(--tint-4); }
 .sk-rect.is-wrong {
-  border: 2px dashed var(--brick);
-  background: rgb(246 221 213 / 0.6);
+  border: 2px dashed var(--red);
+  background: var(--red-wash);
 }
 .sk-rect.is-pop { animation: pop 520ms var(--ease-out) both; }
 @keyframes pop {
@@ -119,7 +119,7 @@
   display: grid;
   place-items: center;
   font-size: max(13px, calc(var(--cell) * 0.44));
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   pointer-events: none;
 }
@@ -128,9 +128,9 @@
   position: relative;
   z-index: 3;
   margin: 2px;
-  border: 2.5px solid var(--chambray);
-  border-radius: 4px;
-  background: rgb(44 92 147 / 0.12);
+  border: 3px solid var(--ink);
+  border-radius: 5px;
+  background: rgb(255 181 125 / 0.45);
   pointer-events: none;
 }
 .sk-draft::after {
@@ -142,9 +142,10 @@
   font-size: 0.8125rem;
   font-weight: 700;
   white-space: nowrap;
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--ink);
+  background: var(--warm);
   border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--ink);
 }
 .sk-draft.label-below::after { bottom: auto; top: calc(100% + 6px); }
 
@@ -155,14 +156,14 @@
   gap: 12px 20px;
   margin-top: 20px;
 }
-.sk-done-text { font-weight: 700; color: var(--meadow); }
+.sk-done-text { font-weight: 600; color: var(--accent); }
 .sk-done[hidden] { display: none; }
 
 .sk-status {
   min-height: 3.2em;
   margin-top: 14px;
   font-size: 1rem;
-  color: var(--slate);
+  color: var(--soft);
 }
 
 /* ---------- Side panel ---------- */
@@ -175,9 +176,10 @@
 }
 
 .sk-how h2 {
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
   margin-bottom: 12px;
 }
 .sk-how ul {
@@ -191,29 +193,24 @@
 .sk-sizes button {
   font: inherit;
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   min-height: 44px;
   padding: 6px 14px;
-  color: var(--ink);
+  color: var(--fg);
   background: transparent;
   border: 1.5px solid var(--line);
   border-radius: 6px;
   cursor: pointer;
   transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
 }
-.sk-sizes button span { font-weight: 400; color: var(--slate); margin-left: 4px; }
+.sk-sizes button span { font-weight: 400; color: var(--soft); margin-left: 4px; }
 @media (hover: hover) {
-  .sk-sizes button:hover { border-color: var(--ink); background: var(--paper); }
+  .sk-sizes button:hover { border-color: var(--fg); background: var(--quiet); }
 }
-.sk-sizes button[aria-checked="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
-.sk-sizes button[aria-checked="true"] span { color: rgb(255 255 255 / 0.7); }
+.sk-sizes button[aria-checked="true"] { color: var(--ink); background: var(--paper); border-color: var(--paper); }
+.sk-sizes button[aria-checked="true"] span { color: #456457; }
 
 .sk-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-.sk-buttons .btn-quiet:disabled,
-.sk-done .btn-quiet:disabled { opacity: 0.45; cursor: default; }
-@media (hover: hover) {
-  .sk-buttons .btn-quiet:disabled:hover { border-color: var(--line); background: transparent; }
-}
 
 @media (max-width: 960px) {
   .sk {
@@ -228,6 +225,26 @@
 /* On phones the board keeps the page margin on each side: a strip you can
    swipe to scroll past it, since swipes on the board draw rectangles. */
 @media (max-width: 600px) {
+  /* The whole board fits on the first screen, with Undo and Clear under it by your thumb.
+     Messages come after the buttons, so the buttons never move while you play. */
+  .sk-page { padding-top: 16px; }
+  .sk {
+    container-type: inline-size;
+    grid-template-areas: "intro" "sizes" "bar" "grid" "done" "buttons" "status" "side";
+    row-gap: 0;
+  }
+  .sk-controls,
+  .sk-board { display: contents; }
+  .sk-intro h1 { font-size: 2.25rem; }
+  .sk-intro .lede { margin-top: 6px; font-size: 1rem; line-height: 1.4; }
+  .sk-sizes { grid-area: sizes; margin-top: 14px; }
+  .sk-bar { grid-area: bar; margin: 14px 0 8px; }
+  .sk-grid { grid-area: grid; }
+  .sk-done { grid-area: done; }
+  .sk-buttons { grid-area: buttons; margin-top: 14px; }
+  .sk-buttons .btn-quiet { min-height: 44px; }
+  .sk-status { grid-area: status; }
+  .sk-side { margin-top: 36px; }
   .sk-bar { font-size: 1rem; }
   /* Below the board nothing needs to hold still, so the status line only
      takes room when it has something to say. */

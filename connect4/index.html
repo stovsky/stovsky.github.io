@@ -22,13 +22,14 @@
   <meta name="twitter:description" content="A formal proof that a Connect 4 program wins every possible game, and a map of how it fits together.">
   <meta name="twitter:image" content="https://stovsky.com/assets/og-connect4.png">
 
-  <meta name="theme-color" content="#EEF3F6">
+  <meta name="theme-color" content="#14392D">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=5">
-  <link rel="stylesheet" href="connect4.css?v=8">
+  <link rel="preload" href="/fonts/young-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=15">
+  <link rel="stylesheet" href="connect4.css?v=11">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,16 +41,20 @@
         <span>Tyler Stovsky</span>
       </a>
       <nav aria-label="Sections">
-        <a href="/#work">Work</a>
-        <a href="/#safehouse" aria-current="true">Projects</a>
-        <a href="/#about">About</a>
-        <a href="/games/">Games</a>
+        <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+        <div class="nav-links" id="menu">
+          <a href="/#work">Work</a>
+          <a href="/#safehouse" aria-current="true">Projects</a>
+          <a href="/#about">About</a>
+          <a href="/games/">Games</a>
+        </div>
         <a class="nav-cta" href="/#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="wrap c4-page">
+  <main id="main" class="c4-page">
+    <div class="c4-top band on-green">
     <div class="c4-hero">
       <h1>Connect 4, verified&nbsp;in&nbsp;Lean</h1>
       <div>
@@ -83,7 +88,9 @@
       <figcaption><b>Figure 1. Every game you could play on a 6 by 4 board.</b> You go first. Each square is one position after the bot has answered, and each band is one move later than the band above. Drop a disc to see what’s still possible, or select any square to jump to it.</figcaption>
       <noscript><p>This figure needs JavaScript. It shows 36,322 positions where it’s your turn and 33,141 finished games, all won by the bot.</p></noscript>
     </figure>
+    </div>
 
+    <div class="c4-body band on-pale">
     <section class="c4-section" aria-labelledby="claim">
       <h2 class="section-title" id="claim">The claim</h2>
       <div class="c4-text">
@@ -240,6 +247,7 @@ lake exe connect4</pre>
       </ol>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer wrap">
@@ -247,7 +255,8 @@ lake exe connect4</pre>
   </footer>
 
   <script src="data.js?v=2" defer></script>
-  <script src="connect4.js?v=6" defer></script>
+  <script src="connect4.js?v=7" defer></script>
+  <script src="/menu.js?v=1" defer></script>
   <script data-goatcounter="https://tstov.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

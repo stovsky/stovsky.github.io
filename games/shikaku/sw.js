@@ -2,15 +2,18 @@
 // On install it saves every file the page needs. Pages and files come from the
 // network when it answers quickly, and from the saved copy when it doesn't.
 // When you change the list of files below, bump VERSION.
-const VERSION = "shikaku-v11";
+const VERSION = "shikaku-v13";
 const FILES = [
   "/games/shikaku/",
   "/games/shikaku/shikaku.js",
   "/games/shikaku/puzzle.js",
   "/games/shikaku/shikaku.css",
   "/styles.css",
-  "/fonts/schibsted-grotesk.woff2",
-  "/fonts/schibsted-grotesk-italic.woff2",
+  "/menu.js",
+  "/fonts/young-serif-400-latin.woff2",
+  "/fonts/young-serif-400-latin-ext.woff2",
+  "/fonts/figtree-latin.woff2",
+  "/fonts/figtree-latin-ext.woff2",
   "/assets/favicon.svg",
   "/assets/favicon-48.png",
   "/assets/apple-touch-icon.png",

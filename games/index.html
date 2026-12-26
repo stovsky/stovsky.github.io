@@ -18,20 +18,23 @@
   <meta property="og:image:alt" content="A partly solved shikaku puzzle beside the words “Shikaku: a new puzzle every day.”">
   <meta name="twitter:card" content="summary_large_image">
 
-  <meta name="theme-color" content="#EEF3F6">
+  <meta name="theme-color" content="#14392D">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" href="/fonts/young-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=15">
   <style>
-    .games-page { padding-block: clamp(32px, 5vw, 56px) var(--section-space); }
-    .games-page .lede { max-width: 40ch; }
+    .games-page { padding-block: clamp(28px, 4vw, 56px) var(--section-space); }
+    .games-page h1, .games-page .lede { text-align: center; margin-inline: auto; }
+    .games-page .lede { max-width: 34em; text-wrap: balance; }
     .games-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
       gap: 24px;
-      margin-top: clamp(32px, 5vw, 48px);
+      max-width: var(--column);
+      margin: clamp(32px, 4.5vw, 56px) auto 0;
       padding: 0;
       list-style: none;
     }
@@ -39,30 +42,46 @@
       display: flex;
       flex-direction: column;
       height: 100%;
-      color: inherit;
-      text-decoration: none;
+      color: var(--ink);
       background: var(--paper);
-      border: 2px solid var(--ink);
+      border: 2px solid var(--paper);
       border-radius: 8px;
       overflow: hidden;
-      transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+      text-decoration: none;
+      transition: transform 160ms var(--ease-out);
     }
     @media (hover: hover) {
-      .game:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+      .game:hover { transform: translateY(-3px); }
+      .game:hover h2 { text-decoration-color: currentColor; }
     }
-    .game:focus-visible { outline: 3px solid var(--chambray); outline-offset: 4px; }
-    .game img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1200 / 630;
-      border-bottom: 2px solid var(--ink);
+    .game:focus-visible { outline-offset: 4px; border-radius: 8px; }
+    .game img { width: 100%; aspect-ratio: 3 / 2; border-radius: 6px 6px 0 0; }
+    .game-text { padding: 20px 24px 26px; }
+    .game h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 2.6vw, 2.125rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      text-decoration-line: underline;
+      text-decoration-thickness: 2px;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.2em;
+      transition: text-decoration-color 160ms var(--ease-out);
     }
-    .game-text { padding: 20px 24px 24px; }
-    .game h2 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
-    .game p { margin-top: 8px; font-size: 1.0625rem; line-height: 1.5; color: var(--slate); }
+    .game p { margin-top: 8px; font-size: 1.0625rem; line-height: 1.5; color: #456457; }
+    @media (max-width: 600px) {
+      .games-page h1, .games-page .lede { text-align: left; margin-inline: 0; }
+      .games-page .lede { text-wrap: pretty; }
+      .games-page { padding-top: 24px; }
+      .games-list { margin-top: 24px; gap: 16px; }
+      /* Phones get a taller crop, so the game itself is bigger. */
+      .game img { aspect-ratio: 1144 / 1020; }
+      .game-text { padding: 16px 18px 20px; }
+      .game:active { transform: scale(0.98); }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .game { transition: none; }
+      .game, .game h2 { transition: none; }
       .game:hover { transform: none; }
     }
   </style>
@@ -77,10 +96,13 @@
         <span>Tyler Stovsky</span>
       </a>
       <nav aria-label="Sections">
-        <a href="/#work">Work</a>
-        <a href="/#safehouse">Projects</a>
-        <a href="/#about">About</a>
-        <a href="/games/" aria-current="page">Games</a>
+        <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+        <div class="nav-links" id="menu">
+          <a href="/#work">Work</a>
+          <a href="/#safehouse">Projects</a>
+          <a href="/#about">About</a>
+          <a href="/games/" aria-current="page">Games</a>
+        </div>
         <a class="nav-cta" href="/#contact">Contact</a>
       </nav>
     </div>
@@ -93,7 +115,10 @@
     <ul class="games-list">
       <li>
         <a class="game" href="/games/shikaku/">
-          <img src="/assets/og-shikaku.jpg" width="1200" height="630" alt="" loading="lazy">
+          <picture>
+            <source media="(max-width: 600px)" srcset="/assets/shikaku-phone.png" width="1144" height="1020">
+            <img src="/assets/shikaku-card.png" width="1620" height="1080" alt="" loading="lazy">
+          </picture>
           <div class="game-text">
             <h2>Shikaku</h2>
             <p>A new logic puzzle every day. Split the grid into rectangles so each one holds exactly one number, equal to its area.</p>
@@ -102,7 +127,10 @@
       </li>
       <li>
         <a class="game" href="/games/more-or-less/">
-          <img src="/assets/og-more-or-less.jpg" width="1200" height="630" alt="" loading="lazy">
+          <picture>
+            <source media="(max-width: 600px)" srcset="/assets/more-or-less-phone.png" width="1144" height="1020">
+            <img src="/assets/more-or-less-card.png" width="1620" height="1080" alt="" loading="lazy">
+          </picture>
           <div class="game-text">
             <h2>More or Less</h2>
             <p>Is the next one more or less? Populations, birthdays, movie lengths, Wikipedia views and more. One wrong guess ends your streak.</p>
@@ -115,6 +143,7 @@
   <footer class="site-footer wrap">
     <p class="muted">© 2026 Tyler Stovsky</p>
   </footer>
+  <script src="/menu.js?v=1" defer></script>
   <script data-goatcounter="https://tstov.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

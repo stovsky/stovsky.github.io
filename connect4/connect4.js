@@ -249,7 +249,7 @@
     const canvas = el("canvas", { "aria-hidden": "true" }, root);
     const labels = el("div", { class: "map-labels", "aria-hidden": "true" }, root);
     const over = shape("svg", { class: "map-path", "aria-hidden": "true" }, root);
-    const css = getComputedStyle(document.documentElement);
+    const css = getComputedStyle(root); // each band of color sets its own
     const color = (name) => css.getPropertyValue(name).trim();
     const GUTTER = 58, GAP = 13;
     let bands = [], path = [], mark = null, peek = -1, width = 0;
@@ -301,7 +301,7 @@
 
     function paint() {
       const ctx = canvas.getContext("2d"), dpr = window.devicePixelRatio || 1;
-      const fills = [color("--dim-open"), color("--dim-end"), color("--chambray"), color("--ink")];
+      const fills = [color("--map-off"), color("--map-off-end"), color("--map-open"), color("--map-end")];
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       fills.forEach((fill, pass) => {
         ctx.fillStyle = fill;
